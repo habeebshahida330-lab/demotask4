@@ -1,0 +1,112 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Electricity Maintenance System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Electricity Maintenance Management</h1>
+        <p>Manage Consumer Maintenance Requests</p>
+    </header>
+
+    <div class="container">
+
+        <h2>Maintenance Request Form</h2>
+
+        <form id="requestForm">
+
+            <input type="hidden" id="requestId">
+
+            <label>Consumer Name</label>
+            <input type="text" id="consumerName" placeholder="Enter consumer name" required>
+
+            <label>Consumer Number</label>
+            <input type="text" id="consumerNumber" placeholder="Enter consumer number" required>
+
+            <label>Issue Type</label>
+            <select id="issueType" required>
+                <option value="">Select Issue</option>
+                <option>Power Failure</option>
+                <option>Meter Problem</option>
+                <option>Transformer Issue</option>
+                <option>Voltage Fluctuation</option>
+                <option>Wire Damage</option>
+                <option>Other</option>
+            </select>
+
+            <label>Issue Description</label>
+            <textarea id="issueDescription" placeholder="Describe your issue" required></textarea>
+
+            <label>Service Area</label>
+            <input type="text" id="serviceArea" placeholder="Enter service area" required>
+
+            <label>Request Status</label>
+            <select id="requestStatus" required>
+                <option value="Pending">Pending</option>
+                <option value="In Progress">In Progress</option>
+                <option value="Completed">Completed</option>
+            </select>
+
+            <label>Submitted Date</label>
+            <input type="date" id="submittedDate" required>
+
+            <div class="buttons">
+                <button type="submit" id="submitBtn">Add Request</button>
+                <button type="button" onclick="resetForm()">Clear</button>
+            </div>
+
+        </form>
+
+        <hr>
+
+        <h2>Search Maintenance Request</h2>
+
+        <div class="search">
+            <input type="number" id="searchId" placeholder="Enter Request ID">
+            <button onclick="getRequestById()">Search</button>
+            <button onclick="getAllRequests()">Show All</button>
+        </div>
+
+        <h2>All Maintenance Requests</h2>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Consumer Name</th>
+                        <th>Consumer Number</th>
+                        <th>Issue Type</th>
+                        <th>Description</th>
+                        <th>Service Area</th>
+                        <th>Status</th>
+                        <th>Date</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody id="requestTable">
+                    <tr>
+                        <td colspan="9">Loading requests...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <p id="message"></p>
+
+    </div>
+
+    <footer>
+        <p>Electricity Maintenance Request Management System</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
